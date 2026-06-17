@@ -1,0 +1,104 @@
+{
+  "name": "dexforge-vscode",
+  "displayName": "DexForge",
+  "description": "VS Code UI for DexForge Engine device exploration and APK decompilation.",
+  "version": "0.0.1",
+  "publisher": "damarkuncoro",
+  "engines": {
+    "vscode": "^1.92.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:dexforge.listDevices",
+    "onCommand:dexforge.listPackages",
+    "onCommand:dexforge.pullAndDecompile",
+    "onCommand:dexforge.pullAndDecompilePackage",
+    "onCommand:dexforge.refreshDevices",
+    "onView:dexforge.deviceExplorer"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "dexforge.listDevices",
+        "title": "DexForge: List Devices"
+      },
+      {
+        "command": "dexforge.listPackages",
+        "title": "DexForge: List Packages"
+      },
+      {
+        "command": "dexforge.pullAndDecompile",
+        "title": "DexForge: Pull and Decompile Package"
+      },
+      {
+        "command": "dexforge.refreshDevices",
+        "title": "DexForge: Refresh Devices",
+        "icon": "$(refresh)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "dexforge",
+          "title": "DexForge",
+          "icon": "$(device-mobile)"
+        }
+      ]
+    },
+    "views": {
+      "dexforge": [
+        {
+          "id": "dexforge.deviceExplorer",
+          "name": "Device Explorer"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "dexforge.refreshDevices",
+          "when": "view == dexforge.deviceExplorer",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "DexForge",
+      "properties": {
+        "dexforge.enginePath": {
+          "type": "string",
+          "default": "dexforge",
+          "description": "Path to the DexForge Engine binary."
+        },
+        "dexforge.maxBuffer": {
+          "type": "number",
+          "default": 33554432,
+          "description": "Maximum stdout/stderr buffer size in bytes for DexForge Engine commands."
+        },
+        "dexforge.defaultUserId": {
+          "type": "string",
+          "default": "0",
+          "description": "Default Android user ID used when browsing packages from the Device Explorer tree."
+        },
+        "dexforge.workspaceOutputDir": {
+          "type": "string",
+          "default": "${workspaceFolder}/dexforge-workspace",
+          "description": "Default output directory for pulled and decompiled packages."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/vscode": "^1.92.0",
+    "typescript": "^5.5.4"
+  }
+}
