@@ -4,11 +4,28 @@
   "description": "VS Code UI for DexForge Engine device exploration and APK decompilation.",
   "version": "0.0.1",
   "publisher": "damarkuncoro",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/damarkuncoro/dexforge-vscode.git"
+  },
+  "homepage": "https://github.com/damarkuncoro/dexforge-vscode#readme",
+  "bugs": {
+    "url": "https://github.com/damarkuncoro/dexforge-vscode/issues"
+  },
   "engines": {
     "vscode": "^1.92.0"
   },
   "categories": [
     "Other"
+  ],
+  "keywords": [
+    "android",
+    "apk",
+    "decompiler",
+    "dex",
+    "jadx",
+    "dexforge"
   ],
   "activationEvents": [
     "onCommand:dexforge.listDevices",

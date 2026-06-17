@@ -33,6 +33,22 @@ npm run compile
 
 Run the extension from VS Code with the `Run Extension` launch config.
 
+## Publish Prep
+
+Create the GitHub repository, then push this repo:
+
+```bash
+git remote add origin https://github.com/damarkuncoro/dexforge-vscode.git
+git push -u origin main
+```
+
+Package locally after installing `@vscode/vsce`:
+
+```bash
+npm run compile
+npx @vscode/vsce package
+```
+
 ## Commands
 
 - `DexForge: List Devices`
